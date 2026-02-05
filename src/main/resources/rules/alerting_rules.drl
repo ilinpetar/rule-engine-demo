@@ -1,0 +1,20 @@
+package rules;
+
+import org.noip.ilinpetar.ruleenginedemo.model.Transaction;
+import org.noip.ilinpetar.ruleenginedemo.model.Alert;
+
+dialect  "mvel"
+
+rule "Large transactions"
+    when
+        transaction:Transaction(amount > 10000)
+    then
+        insert(new Alert("Large transaction detected: " + transaction.getAmount()));
+end
+
+rule "Self transfers"
+    when
+        transaction:Transaction(payor == beneficiary)
+    then
+        insert(new Alert("Self transfer detected: " + transaction.getPayor()));
+end
